@@ -1,0 +1,6 @@
+[
+  { "id": 1, "type": "ELECTRIC", "passengers": "PEOPLE", "isDining": true, "consumption": 18.5 },
+  { "id": 2, "type": "GAS", "passengers": "ROBOTS", "isDining": false, "consumption": 9.2 },
+  { "id": 3, "type": "ELECTRIC", "passengers": null, "isDining": true, "consumption": 21.0 },
+  { "id": 4, "type": "GAS", "passengers": "PEOPLE", "isDining": true, "consumption": 12.1 }
+]
