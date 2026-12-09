@@ -1,0 +1,9 @@
+# id,type,passengers,dining,consumption
+1,ELECTRIC,PEOPLE,true,18.5
+2,GAS,ROBOTS,false,9.2
+3,ELECTRIC,ROBOTS,true,21.0
+4,GAS,PEOPLE,true,12.1
+5,ELECTRIC,PEOPLE,false,14
+6,HYDROGEN,PEOPLE,false,7
+7,GAS,ROBOTS,false,-2
+8,GAS,ROBOTS,true,11
