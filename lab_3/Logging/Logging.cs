@@ -27,33 +27,6 @@ public sealed class MultiSink(IEnumerable<ISink> sinks) : ISink, IDisposable
 
 public sealed class NullSink : ISink { public void Write(string line) { } }
 
-public sealed class AsyncSink : ISink, IDisposable
-{
-    private readonly ISink inner;
-    private readonly System.Collections.Concurrent.BlockingCollection<string> lines = new();
-    private readonly Thread worker;
-    private bool disposed;
-    public AsyncSink(ISink inner)
-    {
-        this.inner = inner;
-        worker = new Thread(() => { foreach (var line in lines.GetConsumingEnumerable()) inner.Write(line); }) { IsBackground = true, Name = "log-sink" };
-        worker.Start();
-    }
-    public void Write(string line)
-    {
-        ObjectDisposedException.ThrowIf(disposed, this);
-        lines.Add(line);
-    }
-    public void Dispose()
-    {
-        if (disposed) return;
-        disposed = true;
-        lines.CompleteAdding();
-        worker.Join(); // consuming enumerable drains all queued lines before exit
-        lines.Dispose();
-    }
-}
-
 public sealed class PatternFormatter(string pattern = "%t [%l] %n: %m") : IFormatter
 {
     public string Format(LogLevel level, string loggerName, string message)
