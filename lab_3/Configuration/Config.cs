@@ -64,7 +64,6 @@ public sealed class LoggerFactory(Config config)
             {
                 "console" => new ConsoleSink(),
                 "none" => new NullSink(),
-                "async-console" => new AsyncSink(new ConsoleSink()),
                 "file" => new FileSink(config.GetOr("log.file", "station.log")),
                 _ => throw new ConfigException($"invalid log.sinks entry '{sinkName}'")
             });
