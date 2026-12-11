@@ -15,4 +15,4 @@ The sample run prints structured logs followed by final JSON statistics. The goo
 
 ## Configuration
 
-Each station is declared as `station.<name> = <FUEL> <DINING_OR_NONE> <queue_type> [capacity]`. Queue types are `circular`, `linked`, and `priority`; circular queues require a positive capacity. `log.sinks` accepts comma-separated `console`, `file`, `async-console`, and `none` entries.
+Each station is declared as `station.<name> = <FUEL> <DINING_OR_NONE> <queue_type> [capacity]`. Queue types are `circular`, `linked`, and `priority`; circular queues require a positive capacity. `log.sinks` accepts comma-separated `console`, `file`, and `none` entries.
