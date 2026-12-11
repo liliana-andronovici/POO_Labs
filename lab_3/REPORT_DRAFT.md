@@ -31,7 +31,6 @@ Sample run: `dotnet run --project CarStationLab.csproj -- stations-good.conf`. T
 
 Factories centralize the concrete choices: `LoggerFactory` maps configured formatters and sinks; `StationFactory` maps fuel, restaurant, and queue declarations; `Program` selects the reader using the input extension. Shared `Stats` lets separate instances of the same station/service type contribute to one result. `JsonFormatter` uses `System.Text.Json` to escape log messages safely. The logger threshold follows the order `TRACE`, `INFO`, `WARN`, `ERROR`, `OFF`.
 
-The optional `AsyncSink` owns a background consumer and drains its blocking collection before `Dispose()` returns. A crash that bypasses process cleanup can lose lines still buffered in memory; normal disposal flushes all accepted lines by writing them to the wrapped sink before exit.
 
 ### Comparison notes to complete
 
